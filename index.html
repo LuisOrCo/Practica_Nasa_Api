@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <h1 class="header__titulo">🛰️​ Imagenes Mars Rover 🛰️​</h1>
+        <p class="header__subtitulo">
+            ​Explora las imágenes traidas por el Rover de marte
+            trabajando con la API de la NASA, mirando las imágenes reales
+            tomadas por un robot lleno de ingenio humano en otro planeta.​☄️​
+        </p>
+        <code class="header__codigo">GET /rovers/perseverance/photos?earth_date={YYYY-MM-DD}</code>
+    </header>
+    <main class="main">
+        <section class="buscador">
+            <h2 id="titulo_busqueda" class="buscador__titulo">Buscar por día terrícola</h2>
+
+            <form id="search_form" novalidate>
+                <label class="buscador__label" for="fecha-id">Fecha de la foto</label>
+                <div class="buscador__fila">
+                    <input
+                     id="fecha-id"
+                     type="text"
+                     class="buscador__input"
+                     placeholder="Ej: AAAA-MM-DD"
+                     required
+                    />
+
+                    <button id="buscar-boton" class="buscar__btn">🔍​ Buscar</button>
+                </div>
+                <p class="predeterminados">
+                    Prueba con fechas como:
+                    <div>
+                        <button type="button" class="predeterminado" data-id="2021-02-18">2021-02-18</button>
+                        <button type="button" class="predeterminado" data-id="2025-11-06">2025-11-06</button>
+                        <button type="button" class="predeterminado" data-id="2025-11-06">2025-11-06</button>
+                    </div>
+                </p>
+            </form>
+
+
+        </section>
+        <section class="resultados" aria-live="polite">
+            <div id="cargando" class="cargando hidden">
+                <span class="cargando__girar" aria-hidden="true"></span>
+                <span>Contactando con Marte</span>
+            </div>
+
+            <div id="error" class="mensaje mensaje--error hidden"></div>
+
+            <div id="empty" class="mensaje mensaje--empty">
+                Ingresa una fecha terrícola para comenzar la exploración. 🚀
+            </div>
+
+            <article id="card" class="card hidden"></article>
+
+
+        </section>
+
+    </main>
+    <footer class="footer">
+            <p>SENA 3406211 · Vanilla JS · fetch + Promises + async/await + eventos del DOM</p>
+    </footer>
+
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>     
